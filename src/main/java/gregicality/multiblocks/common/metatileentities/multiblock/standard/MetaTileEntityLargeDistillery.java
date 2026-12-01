@@ -114,12 +114,13 @@ public class MetaTileEntityLargeDistillery extends GCYMRecipeMapMultiblockContro
             return;
         }
 
-        FluidStack stackInTank = syncer.syncFluidStack(() -> importFluids.drain(Integer.MAX_VALUE, false));
+        FluidStack stackInTank = importFluids.drain(Integer.MAX_VALUE, false);
         if (stackInTank == null || stackInTank.amount <= 0) {
             return;
         }
 
-        IKey fluidName = KeyUtil.fluid(stackInTank).style(TextFormatting.AQUA);
+        FluidStack syncStackInTank = syncer.syncFluidStack(() -> stackInTank);
+        IKey fluidName = KeyUtil.fluid(syncStackInTank).style(TextFormatting.AQUA);
         keyManager.add(KeyUtil.lang(TextFormatting.GRAY, "gregtech.multiblock.distillation_tower.distilling_fluid",
                 fluidName));
     }
