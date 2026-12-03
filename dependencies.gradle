@@ -43,4 +43,8 @@ dependencies {
     api("com.cleanroommc:modularui:3.1.5") { transitive = false }
     api("com.cleanroommc:groovyscript:1.2.0-hotfix1") { transitive = false }
     api rfg.deobf("curse.maven:ctm-267602:2915363") // CTM 1.0.2.31
+
+    if (System.getProperty("os.name") == "Mac OS X" && System.getProperty("os.arch") == "aarch64") {
+        runtimeOnlyNonPublishable("com.cleanroommc:osxnarratorblocker:1.0") { transitive = false }
+    }
 }
