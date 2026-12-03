@@ -57,7 +57,7 @@ public class MetaTileEntityLargeAssembler extends GCYMRecipeMapMultiblockControl
                 .where('S', selfPredicate())
                 .where('X', states(getCasingState()).setMinGlobalLimited(40)
                         .or(autoAbilities(false, true, true, true, true, true, true))
-                        .or(abilities(MultiblockAbility.INPUT_ENERGY).setExactLimit(1)))
+                        .or(abilities(MultiblockAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(2)))
                 .where('C', states(getCasingState2()))
                 .where('T', tieredCasing().or(air()))
                 .where('A', air())
