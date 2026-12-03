@@ -109,6 +109,7 @@ tile.large_multiblock_casing.steam_casing.name=Промышленный паро
 
 # RecipeMaps
 recipemap.alloy_blast_smelter.name=Доменная плавильня сплавов
+recipemap.electric_implosion_compressor.name=Электрический имплозионный компрессор
 
 # Materials
 gcym.material.stellite_100=Стеллит-100

@@ -128,6 +128,7 @@ tile.large_multiblock_casing.steam_casing.name=Industrial Steam Casing
 
 # RecipeMaps
 recipemap.alloy_blast_smelter.name=Alloy Blast Smelting
+recipemap.electric_implosion_compressor.name=Electric Implosion Compressor
 
 # Materials
 gcym.material.stellite_100=Stellite-100

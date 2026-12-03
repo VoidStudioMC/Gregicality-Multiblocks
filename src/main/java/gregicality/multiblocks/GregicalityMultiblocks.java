@@ -2,6 +2,7 @@ package gregicality.multiblocks;
 
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 
 import org.jetbrains.annotations.NotNull;
@@ -13,6 +14,7 @@ import gregicality.multiblocks.api.utils.GCYMLog;
 import gregicality.multiblocks.common.CommonProxy;
 import gregicality.multiblocks.common.block.GCYMMetaBlocks;
 import gregicality.multiblocks.common.metatileentities.GCYMMetaTileEntities;
+import gregicality.multiblocks.loaders.recipe.ElectricImplosionRecipes;
 
 @Mod(modid = GregicalityMultiblocks.MODID,
      name = GregicalityMultiblocks.NAME,
@@ -37,5 +39,11 @@ public class GregicalityMultiblocks {
         GCYMMetaTileEntities.init();
 
         proxy.preLoad();
+    }
+
+    @Mod.EventHandler
+    public void onInit(@NotNull FMLInitializationEvent event) {
+        // GregTech generates its implosion recipes during the recipe registry event.
+        ElectricImplosionRecipes.init();
     }
 }
